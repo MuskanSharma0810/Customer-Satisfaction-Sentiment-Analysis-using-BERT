@@ -10,6 +10,7 @@ import sys
 import yaml
 import argparse
 from pathlib import Path
+import numpy as np
 import tensorflow as tf
 
 # Add parent directory to path
@@ -102,9 +103,36 @@ def main():
     print("\n[4/4] Training model...")
     print(f"Training for {config['model']['epochs']} epochs...")
     
+    # Convert pandas Series to list/numpy array for TensorFlow compatibility
+    # Convert text data (pandas Series) to list of strings
+    if hasattr(X_train, 'tolist'):
+        X_train_list = X_train.tolist()
+    elif hasattr(X_train, 'values'):
+        X_train_list = X_train.values.tolist()
+    else:
+        X_train_list = list(X_train)
+    
+    if hasattr(X_test, 'tolist'):
+        X_test_list = X_test.tolist()
+    elif hasattr(X_test, 'values'):
+        X_test_list = X_test.values.tolist()
+    else:
+        X_test_list = list(X_test)
+    
+    # Convert labels to numpy array
+    if hasattr(y_train, 'values'):
+        y_train_array = np.array(y_train.values, dtype=np.float32)
+    else:
+        y_train_array = np.array(y_train, dtype=np.float32)
+    
+    if hasattr(y_test, 'values'):
+        y_test_array = np.array(y_test.values, dtype=np.float32)
+    else:
+        y_test_array = np.array(y_test, dtype=np.float32)
+    
     history = model.fit(
-        X_train, 
-        y_train,
+        X_train_list, 
+        y_train_array,
         epochs=config['model']['epochs'],
         batch_size=config['model']['batch_size'],
         validation_split=config['model']['validation_split'],
@@ -130,8 +158,8 @@ def main():
     
     results = evaluate_model(
         model, 
-        X_test, 
-        y_test,
+        X_test_list, 
+        y_test_array,
         threshold=config['evaluation']['classification_threshold']
     )
     
