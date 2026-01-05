@@ -1,0 +1,41 @@
+# Configuration file for Customer Satisfaction Sentiment Analysis
+
+# Data Configuration
+data:
+  file_path: "train.xlsx"
+  text_column: "text"
+  reason_column: "reason"
+  test_size: 0.33
+  random_state: 42
+
+# Preprocessing Configuration
+preprocessing:
+  sentiment_threshold: 0
+  clean_text: true
+
+# Model Configuration
+model:
+  dropout_rate: 0.1
+  learning_rate: 0.001
+  epochs: 10
+  batch_size: 32
+  validation_split: 0.1
+
+# Training Configuration
+training:
+  verbose: 1
+  save_best_model: true
+  early_stopping: false
+  early_stopping_patience: 5
+
+# Paths
+paths:
+  model_save_dir: "models"
+  results_dir: "results"
+  plots_dir: "results/plots"
+
+# Evaluation Configuration
+evaluation:
+  classification_threshold: 0.5
+  save_plots: true
+
