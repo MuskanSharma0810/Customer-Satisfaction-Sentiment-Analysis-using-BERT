@@ -53,7 +53,7 @@ NLP-Project-main/
 
 ```bash
 # Clone or navigate to the project directory
-cd NLP-Project-main
+cd Customer-Satisfaction-Sentiment-Analysis-using-BERT-main
 
 # Create virtual environment (recommended)
 python3 -m venv env
